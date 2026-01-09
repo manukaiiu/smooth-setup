@@ -1,0 +1,24 @@
+{
+  "name": "smooth-setup",
+  "version": "1.0.0",
+  "description": "CLI tool for creating isolated development instances within a project-hub",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "smooth-setup": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "setup": "ts-node src/index.ts",
+    "start": "ts-node src/index.ts --help",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "yaml": "^2.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

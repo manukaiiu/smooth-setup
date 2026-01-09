@@ -1,0 +1,19 @@
+# Build output
+dist/
+
+# Dependencies
+node_modules/
+
+# Logs
+temporary-logs/
+
+# Private project kits (add your group folders here)
+# project-kits/work/
+# project-kits/company-name/
+project-kits/chax/
+
+# System files
+.DS_Store
+Thumbs.db
+*.swp
+*~

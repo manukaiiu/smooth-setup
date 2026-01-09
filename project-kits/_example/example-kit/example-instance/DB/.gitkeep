@@ -1,0 +1,2 @@
+# This file ensures the DB folder is tracked by git
+# The data/ folder will be created by PostgreSQL and should be gitignored

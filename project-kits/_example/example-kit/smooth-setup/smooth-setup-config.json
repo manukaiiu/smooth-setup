@@ -1,0 +1,16 @@
+{
+  "name": "example",
+  "display_name": "Example Project",
+  "group": "_example",
+  "repo_url": "",
+  "instance_template": "example-kit/example-instance",
+  "instance_base_name": "dev",
+  "project_root_name": "example-app",
+  "sub_projects": ["backend", "frontend"],
+  "skip_clone": true,
+  "post_setup_todos": [
+    "This is an example kit - customize for your project",
+    "Update smooth-setup-config.json with your repo URL",
+    "Configure your database in DB/docker-compose.yml"
+  ]
+}
