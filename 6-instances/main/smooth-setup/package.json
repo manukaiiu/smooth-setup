@@ -10,6 +10,9 @@
   "scripts": {
     "build": "tsc",
     "setup": "ts-node src/index.ts",
+    "setup:project": "ts-node src/index.ts project",
+    "setup:instance": "ts-node src/index.ts instance",
+    "setup:workspace": "ts-node src/index.ts workspace",
     "start": "ts-node src/index.ts --help",
     "typecheck": "tsc --noEmit"
   },
