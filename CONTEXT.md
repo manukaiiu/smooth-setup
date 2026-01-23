@@ -1,4 +1,4 @@
-<!-- template-version: 1.1.0 -->
+<!-- template-version: 1.3.0 -->
 <!-- template-source: project-hub/_meta/templates/project-root/CONTEXT.md -->
 
 # Project Context: smooth-setup
@@ -8,7 +8,7 @@
 - **Client/Owner:** project-hub system
 - **Stack:** TypeScript, Node.js
 - **Status:** Active
-- **Main Instance:** `6-instances/main/smooth-setup/`
+- **Main Instance:** `7-artifacts/main/smooth-setup/`
 
 ## Description
 
@@ -19,7 +19,7 @@
 - Project-kits for project-specific templates
 - Automation for common setup tasks
 
-This project develops the smooth-setup tool. The artifact lives in `6-instances/main/smooth-setup/` and gets copied to `project-hub/coordination/smooth-setup/` for use.
+This project develops the smooth-setup tool. The artifact lives in `7-artifacts/main/smooth-setup/` and gets copied to `project-hub/coordination/smooth-setup/` for use.
 
 ## Agent Instructions
 
@@ -41,7 +41,8 @@ The workflow system (`ai-workflow/`) is **shared and read-only** for projects:
 | Project knowledge | `2-knowledge/` | YES |
 | Work items & context | `5-work/` | YES |
 | Concepts & designs | `1-concepts/` | YES |
-| The artifact (dev) | `6-instances/main/smooth-setup/` | YES |
+| Running code | `7-artifacts/main/smooth-setup/` | YES |
+| Automation | `6-automation/` | YES |
 
 ### Getting Started
 
@@ -54,17 +55,16 @@ The workflow system (`ai-workflow/`) is **shared and read-only** for projects:
 
 | File | Purpose |
 |------|---------|
-| `6-instances/main/smooth-setup/src/` | Source code |
-| `6-instances/main/smooth-setup/project-kits/` | Project templates |
-| `6-instances/main/smooth-setup/README.md` | User documentation |
-| `2-knowledge/` | Development knowledge |
-| `5-work/` | Current work items |
+| `2-knowledge/architecture.md` | System architecture overview |
+| `7-artifacts/main/smooth-setup/src/` | Source code |
+| `7-artifacts/main/smooth-setup/project-kits/` | Project templates |
+| `5-work/` | Current work items (check for active tasks) |
 
 ## Current Focus
 
-**Current priority:** Workspace generation improvements (roadmap 008) and work packages support (roadmap 006)
+**Current priority:** Maintenance and folder rename migration (6-instances → 7-artifacts)
 
-**Recent context:** Restructure complete. smooth-setup now uses proper project-root structure with artifact in `6-instances/main/smooth-setup/`. Active work items track pending features.
+**Recent context:** v1.2.0 released with folder rename support. smooth-setup now checks `7-artifacts/` first, falls back to `6-instances/` with deprecation warning.
 
 ## Folder Structure
 
@@ -74,14 +74,14 @@ smooth-setup-root/
 ├── AI-AGENT-ORIENTATION.md
 ├── STATUS.md
 ├── CHANGELOG.md
-├── HANDOVER.md
-│
-├── 1-concepts/         ← Design work
-├── 2-knowledge/        ← Development knowledge
-├── 3-inbox/            ← Incoming ideas
-├── 4-workplans/        ← Development plans
-├── 5-work/             ← Active tasks
-└── 6-instances/
+├── 1-concepts/         ← Finalized designs
+├── 2-knowledge/        ← Project knowledge base
+├── 3-inbox/            ← Incoming items (bugs, ideas)
+├── 4-workplans/        ← Approved work plans
+├── 5-work/             ← Active work items
+├── 6-automation/       ← Release, workflows, config
+│   └── release.yaml
+└── 7-artifacts/        ← Project outputs
     └── main/
         └── smooth-setup/   ← THE ARTIFACT
             ├── README.md
@@ -94,6 +94,6 @@ smooth-setup-root/
 ## Links
 
 - **Repository:** This folder IS the repository
-- **Artifact:** `6-instances/main/smooth-setup/`
+- **Artifact:** `7-artifacts/main/smooth-setup/`
 - **Installed version:** `../../../coordination/smooth-setup/`
 - **Project-hub docs:** `../../../README.md`

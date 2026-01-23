@@ -1,4 +1,4 @@
-<!-- template-version: 1.4.0 -->
+<!-- template-version: 1.5.0 -->
 <!-- template-source: project-hub/_meta/templates/project-root/AI-AGENT-ORIENTATION.md -->
 
 # AI Agent Orientation
@@ -7,7 +7,7 @@ Welcome! This file tells you everything you need to know to work effectively in 
 
 ## Quick Start
 
-1. **Read the workflow system:** `../../../ai-workflow/CORE.md`
+1. **Read the workflow system:** `../../../ai-workflow/CORE.md` (methodology + `>>commands`)
 2. **Read project context:** `CONTEXT.md` (in this folder)
 3. **Check active work:** `5-work/` for ongoing tasks
 
@@ -51,6 +51,8 @@ The workflow system at `../../../ai-workflow/` is shared across ALL projects.
 
 **Exception - Feedback:** You MAY write to `../../../ai-workflow/feedback/` to suggest improvements to the workflow system itself. This is the designated channel for agents across all projects to contribute feedback.
 
+**Search tool note:** `ai-workflow/` is gitignored by project-hub. Search tools (grep/ripgrep) will not find content there when searching from the project-hub root. Always search within `ai-workflow/` directly, e.g., use path `../../../ai-workflow/`.
+
 ### 2. Project Data Stays Here
 
 All project-specific information belongs in THIS project-root folder:
@@ -67,6 +69,10 @@ All project-specific information belongs in THIS project-root folder:
 ### 3. Source Code Lives in Artifacts
 
 The actual code repository is in `7-artifacts/<instance>/<source>/`. This is typically a separate git repo.
+
+## Command System
+
+The workflow uses `>>command` triggers (e.g., `>>sync-template`, `>>start`, `>>backlog`). These are defined in `ai-workflow/CORE.md` and link to protocol files in `ai-workflow/protocols/`. Read CORE.md to see the full command table.
 
 ## Workspace Modes
 
@@ -120,7 +126,7 @@ If you're unsure which mode you're in, check if the workspace has multiple root 
 
 | Priority | File | Purpose |
 |----------|------|---------|
-| 1 | `../../../ai-workflow/CORE.md` | Workflow methodology |
+| 1 | `../../../ai-workflow/CORE.md` | Workflow methodology, `>>command` system |
 | 2 | `CONTEXT.md` | Project context & current focus |
 | 3 | `2-knowledge/architecture.md` | System architecture |
 | 4 | `5-work/` | Active work items |
