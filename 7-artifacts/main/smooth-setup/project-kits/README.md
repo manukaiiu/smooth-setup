@@ -82,7 +82,7 @@ Each kit requires `smooth-setup/smooth-setup-config.json`:
 
 ## Instance Template
 
-The instance template defines what gets copied into `6-instances/<instance>/`:
+The instance template defines what gets copied into `7-artifacts/<instance>/`:
 
 ```
 <project>-instance/

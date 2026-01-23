@@ -1,6 +1,6 @@
 # Work Index
 
-**Last Updated**: 2026-01-21
+**Last Updated**: 2026-01-23
 
 Quick overview of all work items and backlog. Agent maintains this file.
 
@@ -21,6 +21,7 @@ Quick overview of all work items and backlog. Agent maintains this file.
 | # | Type | Name | Completed | Summary |
 |---|------|------|-----------|---------|
 | 001 | feat | workspace-generation | 2026-01-20 | Superseded by 002 (included in post-restructure) |
+| 003 | maint | folder-rename | 2026-01-23 | Renamed 6-instances → 7-artifacts, v1.2.0 |
 | 002 | maint | post-restructure-tasks | 2026-01-20 | Released v1.1.0 with workspace + work packages |
 
 ---
@@ -43,9 +44,9 @@ Tasks and ideas not yet promoted to work items. Migrated from project-hub roadma
 
 - **Active**: 0 work items
 - **Paused**: 0 work items
-- **Completed**: 2 work items
+- **Completed**: 3 work items
 - **Backlog**: 5 items
-- **Next available number**: 003
+- **Next available number**: 004
 
 ---
 

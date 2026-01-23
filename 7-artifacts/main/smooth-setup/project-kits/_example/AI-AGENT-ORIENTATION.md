@@ -27,7 +27,7 @@ project-hub/
 ├── ai-workflow/                  <- Shared workflow system
 └── projects/                     <- Actual project work
     └── <group>/<project>-root/
-        └── 6-instances/          <- Where smooth-setup creates instances
+        └── 7-artifacts/          <- Where smooth-setup creates instances
 ```
 
 ## What Are Project Kits?
@@ -42,7 +42,7 @@ Each kit contains:
 
 ```
 <project>-kit/
-├── <project>-instance/           <- Template for 6-instances/<instance>/
+├── <project>-instance/           <- Template for 7-artifacts/<instance>/
 │   └── DB/
 │       ├── docker-compose.yml    <- Database container config
 │       └── smooth-setup/
@@ -62,7 +62,7 @@ Project kits live inside the smooth-setup repository. Changes here affect the to
 
 ### 2. Kits Create Instances, Not Projects
 
-Kits define how to populate `6-instances/` folders. They do NOT:
+Kits define how to populate `7-artifacts/` folders. They do NOT:
 - Create project-root folders (use `_meta/templates/project-root/` for that)
 - Manage concepts, knowledge, or work items
 - Contain source code (they reference repos to clone)
@@ -96,7 +96,7 @@ smooth-setup reads:
 └── project-kits/<group>/<kit>/  <- For kit configuration
 
 smooth-setup writes to:
-└── projects/<group>/<project>-root/6-instances/<instance>/
+└── projects/<group>/<project>-root/7-artifacts/<instance>/
     ├── DB/                      <- From kit template
     └── <source>/                <- Cloned from repo_url
 ```

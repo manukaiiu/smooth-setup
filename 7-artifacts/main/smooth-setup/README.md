@@ -70,11 +70,11 @@ npm run setup -- --help           # Show all options
 3. Project folder at `projects/<group>/<project>-root/` with:
    - `CONTEXT.md` - Project identity and setup guide
    - `STATUS.md` - Current phase and blockers
-   - Numbered folders (1-concepts through 6-instances)
+   - Numbered folders (1-concepts through 7-artifacts)
 
 ### For a New Instance
 
-1. Instance folder at `projects/<group>/<project>-root/6-instances/<instance>/`
+1. Instance folder at `projects/<group>/<project>-root/7-artifacts/<instance>/`
 2. Cloned repository (if configured)
 3. Database variant config (if DB template exists)
 4. VSCode workspace file (see below)
@@ -241,7 +241,7 @@ Each project gets human and agent port ranges (+1 offset for agent).
 └── projects/
     └── <group>/
         └── <project>-root/
-            └── 6-instances/
+            └── 7-artifacts/
                 └── <instance>/  # Created by smooth-setup
 ```
 

@@ -4,6 +4,15 @@ Notable milestones and completions for this project.
 
 ---
 
+## [1.2.0] - 2026-01-23
+
+### Changed
+- Renamed project folder `6-instances` → `7-artifacts` throughout source code and documentation
+- Added backwards compatibility: smooth-setup checks for `7-artifacts/` first, falls back to `6-instances/` with deprecation warning
+- Renamed own project structure to use `7-artifacts/`
+
+---
+
 ## [1.1.0] - 2026-01-20
 
 ### Added

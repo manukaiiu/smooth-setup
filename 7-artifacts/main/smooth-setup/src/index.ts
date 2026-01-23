@@ -3,7 +3,7 @@
  * Smooth Setup - CLI for creating isolated development instances
  *
  * Designed to run from: <project-hub>/coordination/smooth-setup/
- * Creates instances in: <project-hub>/projects/<group>/<project>-root/6-instances/
+ * Creates instances in: <project-hub>/projects/<group>/<project>-root/7-artifacts/
  */
 
 import fs from "node:fs";
@@ -21,6 +21,8 @@ import YAML from "yaml";
 
 const KIT_DIR = "project-kits";
 const KIT_CONFIG_NAME = "smooth-setup/smooth-setup-config.json";
+const ARTIFACTS_DIR = "7-artifacts";
+const LEGACY_ARTIFACTS_DIR = "6-instances";
 
 // ============================================================
 // Types
@@ -482,7 +484,6 @@ async function selectProject(projects: ProjectConfig[], name?: string): Promise<
 async function prepareInstance(project: ProjectConfig, opts: CliOptions) {
   const projectHub = getProjectHubRoot();
   const projectRootDir = path.join(projectHub, "projects", project.group, `${project.name}-root`);
-  const instancesDir = path.join(projectRootDir, "6-instances");
 
   // Ensure project-root exists
   if (!(await pathExists(projectRootDir))) {
@@ -491,6 +492,8 @@ async function prepareInstance(project: ProjectConfig, opts: CliOptions) {
       `Create it first with: cp -r _meta/templates/project-root projects/${project.group}/${project.name}-root`
     );
   }
+
+  const instancesDir = await resolveArtifactsDir(projectRootDir);
 
   await ensureDir(instancesDir);
 
@@ -900,9 +903,9 @@ async function runWorkspaceSetup(options: CliOptions): Promise<void> {
   }
 
   // List instances
-  const instancesDir = path.join(rootPath, "6-instances");
+  const instancesDir = await resolveArtifactsDir(rootPath);
   if (!(await pathExists(instancesDir))) {
-    throw new Error(`No 6-instances folder found in: ${rootPath}`);
+    throw new Error(`No ${ARTIFACTS_DIR} folder found in: ${rootPath}`);
   }
 
   const entries = await fsp.readdir(instancesDir, { withFileTypes: true });
@@ -958,6 +961,27 @@ function getProjectHubRoot(): string {
   // Tool is at <project-hub>/coordination/smooth-setup/
   // So project-hub root is two levels up
   return path.resolve(getToolRoot(), "..", "..");
+}
+
+/**
+ * Resolve the artifacts directory for a project-root.
+ * Checks for new name (7-artifacts) first, falls back to legacy (6-instances).
+ * Prints a deprecation warning when the legacy name is found.
+ */
+async function resolveArtifactsDir(projectRootDir: string): Promise<string> {
+  const newPath = path.join(projectRootDir, ARTIFACTS_DIR);
+  if (await pathExists(newPath)) {
+    return newPath;
+  }
+
+  const legacyPath = path.join(projectRootDir, LEGACY_ARTIFACTS_DIR);
+  if (await pathExists(legacyPath)) {
+    console.warn(`\n  Warning: "${LEGACY_ARTIFACTS_DIR}/" is deprecated. Rename to "${ARTIFACTS_DIR}/".`);
+    return legacyPath;
+  }
+
+  // Neither exists - return the new name (caller will create it)
+  return newPath;
 }
 
 async function pathExists(p: string): Promise<boolean> {
