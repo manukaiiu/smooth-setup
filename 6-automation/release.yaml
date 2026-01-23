@@ -1,0 +1,14 @@
+# template-version: 1.1.0
+# Release configuration for this project
+# See: ai-workflow/protocols/release.md
+
+releases:
+  # Example: Deploy artifact to installed location
+  # my-artifact:
+  #   method: rsync
+  #   source: 7-artifacts/main/my-artifact/
+  #   target: ~/path/to/installed/location/
+  #   exclude:
+  #     - "*.tmp"
+  #   migrate:
+  #     - "FILE_WITH_USER_DATA.md"

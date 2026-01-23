@@ -1,4 +1,4 @@
-<!-- template-version: 1.1.0 -->
+<!-- template-version: 1.4.0 -->
 <!-- template-source: project-hub/_meta/templates/project-root/AI-AGENT-ORIENTATION.md -->
 
 # AI Agent Orientation
@@ -32,7 +32,9 @@ project-hub/
             ├── 3-inbox/                 <- Incoming items
             ├── 4-workplans/             <- Approved work plans
             ├── 5-work/                  <- Active work items
-            └── 6-instances/             <- Dev environments
+            ├── 6-automation/             <- Release, workflows, config
+            │   └── release.yaml
+            └── 7-artifacts/             <- Project outputs
                 └── <instance>/
                     ├── DB/
                     └── <source>/        <- Actual code repo
@@ -60,10 +62,42 @@ All project-specific information belongs in THIS project-root folder:
 | Concepts & designs | `1-concepts/` | Finalized specifications |
 | Incoming items | `3-inbox/` | Bug reports, ideas, requirements |
 | Work plans | `4-workplans/` | Approved implementation plans |
+| Automation | `6-automation/` | Release targets, project workflows |
 
-### 3. Source Code Lives in Instances
+### 3. Source Code Lives in Artifacts
 
-The actual code repository is in `6-instances/<instance>/<source>/`. This is typically a separate git repo.
+The actual code repository is in `7-artifacts/<instance>/<source>/`. This is typically a separate git repo.
+
+## Workspace Modes
+
+This project supports different workspace configurations depending on the task:
+
+### Context-Only Mode (project-root as workspace root)
+
+Open the project-root folder directly. Best for:
+- Documentation and planning work
+- Knowledge management
+- Work item organization
+
+Paths like `7-artifacts/dev-1/<source>/` will work, but VSCode extensions (ESLint, TypeScript) may not function properly for source code.
+
+### Combined Development Mode (*.code-workspace)
+
+Open a workspace file like `dev-1.code-workspace`. Best for:
+- Active development with source code changes
+- When you need VSCode extensions to work (linting, type checking)
+- When you need both context files AND source code searchable
+
+The workspace includes:
+- **📁 project-context**: The project-root folder (knowledge, work items, docs)
+- **Source folders**: Individual modules from the instance (backend, frontend, etc.)
+
+**Important for Combined Mode:**
+- The project-context folder IS the project-root, so paths like `CONTEXT.md` work directly
+- Source code is at the module level, not nested under 7-artifacts/
+- Git operations on source code work naturally since each folder is a module root
+
+If you're unsure which mode you're in, check if the workspace has multiple root folders.
 
 ## Your Workflow
 
@@ -75,7 +109,8 @@ The actual code repository is in `6-instances/<instance>/<source>/`. This is typ
 2. **During work:**
    - Write knowledge to `2-knowledge/`
    - Track work in `5-work/`
-   - Code changes go in `6-instances/<instance>/<source>/`
+   - Code changes go in `7-artifacts/<instance>/<source>/`
+   - Update `INDEX.md` in 1-concepts/, 2-knowledge/, 3-inbox/ when adding/modifying files
 
 3. **End of session:**
    - Update relevant knowledge files
@@ -111,18 +146,20 @@ If you need to understand the overall system:
 - **ai-workflow** provides shared methodology (read-only for projects)
 - **coordination/** contains cross-project resources (ports, project list, workspaces)
 - **projects/** contains all actual project work, grouped by owner/type
-- Each **project-root** is self-contained with concepts, knowledge, work, and instances
+- Each **project-root** is self-contained with concepts, knowledge, work, and artifacts
 
 ### Detailed Specs (if needed)
 
-For deep dives into design decisions:
+For deep dives into design decisions, see the project-hub-root knowledge base:
 
-| File | Purpose |
-|------|---------|
-| `../../../_meta/FOLDER-STRUCTURE.md` | Complete folder hierarchy spec |
-| `../../../_meta/GIT-TOPOLOGY.md` | How git repos are structured |
-| `../../../_meta/PORTS.md` | Port allocation system design |
-| `../../../_meta/DECISIONS.md` | Design decisions and rationale |
+| Topic | Location |
+|-------|----------|
+| Folder structure | `../../../projects/system/project-hub-root/2-knowledge/FOLDER-STRUCTURE.md` |
+| Git topology | `../../../projects/system/project-hub-root/2-knowledge/GIT-TOPOLOGY.md` |
+| Port allocation | `../../../projects/system/project-hub-root/2-knowledge/PORTS.md` |
+| Design decisions | `../../../projects/system/project-hub-root/2-knowledge/DECISIONS.md` |
+| System overview | `../../../projects/system/project-hub-root/2-knowledge/SYSTEM-OVERVIEW.md` |
+| Concepts index | `../../../projects/system/project-hub-root/2-knowledge/CONCEPTS-INDEX.md` |
 
 ---
 

@@ -1,0 +1,25 @@
+{
+  "_template_version": "1.0.0",
+  "// NOTE": "Rename this file and update paths after copying to your instance folder",
+  "// USAGE": "Copy _instance-template/ to dev-1/, rename workspace file, update <SOURCE> paths",
+  "folders": [
+    {
+      "name": "📁 project-context",
+      "path": "../.."
+    },
+    {
+      "name": "source",
+      "path": "<SOURCE-REPO-NAME>"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true,
+      "**/node_modules": true
+    },
+    "search.exclude": {
+      "**/node_modules": true,
+      "**/dist": true
+    }
+  }
+}

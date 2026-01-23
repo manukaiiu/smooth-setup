@@ -1,0 +1,37 @@
+# template-version: 1.2.0
+# template-source: project-hub/_meta/templates/project-root/.gitignore
+# ===========================================
+# Project Root .gitignore
+# ===========================================
+# Use this if the project-root is its own repo (for team sharing)
+
+# ===========================================
+# 7-artifacts/ - Partial tracking
+# ===========================================
+# We track instance metadata but exclude source code repos.
+# Each instance folder can contain:
+#   - DB/           (tracked - schemas, seeds)
+#   - config/       (tracked - instance config)
+#   - <source>/     (IGNORED - the actual code repo)
+#
+# Pattern: ignore common source repo locations
+7-artifacts/*/source/
+7-artifacts/*/*.git
+7-artifacts/*/node_modules/
+
+# Add your specific source repo names here:
+# 7-artifacts/*/<your-repo-name>/
+
+# ===========================================
+# Workspace files
+# ===========================================
+# Workspace files in _workspaces/ ARE tracked (they define dev environment)
+# They help developers open project-root + instance together
+
+# ===========================================
+# System files
+# ===========================================
+.DS_Store
+Thumbs.db
+*.swp
+*~
